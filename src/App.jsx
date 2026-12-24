@@ -1,13 +1,10 @@
 import Demo from "./components/Demo.jsx";
 import Porthole from "./components/Porthole.jsx";
-import Shelf from "./components/Shelf.jsx";
+import Projects from "./components/Projects.jsx";
 import Skills from "./components/Skills.jsx";
 import Terminal from "./components/Terminal.jsx";
-import Typed from "./components/Typed.jsx";
-import { EDUCATION, EVIDENT, EXPERIENCE, LINKS, MOVIESPHERE, PERSON, RESUMES } from "./data.js";
+import { EDUCATION, EXPERIENCE, LINKS, MOVIESPHERE, PERSON, RESUMES } from "./data.js";
 import picks from "./assets/moviesphere-picks.webp";
-
-const LINES = ["I build web apps.", "I train models.", "I check facts with Evident.", "I pick films with MovieSphere.", "I build web apps and machine learning."];
 
 // Links to other sites and to PDFs open in a new tab.
 function Out({ href, children, ...rest }) {
@@ -16,6 +13,7 @@ function Out({ href, children, ...rest }) {
 
 export default function App() {
   const best = MOVIESPHERE.recall[0][1];
+  const [grade, ...facts] = EDUCATION.facts;
   return (
     <>
       <a className="skip" href="#evident">Skip to my work</a>
@@ -30,93 +28,91 @@ export default function App() {
         <Out className="cv" href={RESUMES.sde}>Résumé</Out>
       </header>
       <main>
-        <section id="hero" className="centre">
+        <section id="hero">
           <Porthole />
           <h1>{PERSON.name}</h1>
-          <Typed lines={LINES} />
-          <p className="actions">
-            <Out className="btn solid" href={RESUMES.sde}>Software résumé</Out>
-            <Out className="btn" href={RESUMES.ml}>AI / ML résumé</Out>
-          </p>
-        </section>
-
-        <section id="evident" className="split">
-          <Demo />
-          <div className="words">
-            <h2>Evident</h2>
-            <p>
-              Finds the factual claims in debates, podcasts, videos and text, then checks each one against
-              Wikipedia. It can also listen through your microphone and check claims as they are made.
+          <div className="intro">
+            <p>I build web apps and train the models behind them.</p>
+            <p className="actions">
+              <Out className="btn solid" href={RESUMES.sde}>Software résumé</Out>
+              <Out className="btn" href={RESUMES.ml}>AI / ML résumé</Out>
             </p>
-            <p className="stack">{EVIDENT.stack.join(", ")}</p>
-            <p className="links"><Out href={LINKS.evident}>Evident code on GitHub</Out></p>
           </div>
         </section>
 
-        <section id="moviesphere" className="split flip">
-          <div className="photo">
-            <img src={picks} loading="lazy" decoding="async" alt="MovieSphere’s “Picked for you” row, with the reason under each film." />
-          </div>
-          <div className="words">
-            <h2>MovieSphere</h2>
-            <p>
-              Browse films and shows, keep a watchlist, and get picks that say why they were chosen. I trained
-              the recommender on MovieLens ratings, and it covers 2,803 films.
-            </p>
+        <Demo />
+
+        <section id="moviesphere">
+          <h2>MovieSphere picks films and tells you why.</h2>
+          <img className="screen-shot" src={picks} width="1264" height="800" loading="lazy" decoding="async" alt="MovieSphere’s “Picked for you” row, with the reason under each film." />
+          <div className="below">
+            <div className="words">
+              <p>
+                Browse films and shows, keep a watchlist, and get picks with a reason under each one. I trained
+                the recommender on MovieLens ratings, and it covers 2,803 films.
+              </p>
+              <p className="stack">{MOVIESPHERE.stack.join(", ")}</p>
+              <p className="links">
+                <Out href={LINKS.moviesphere}>Open MovieSphere</Out>
+                <Out href={LINKS.moviesphereCode}>Code on GitHub</Out>
+              </p>
+            </div>
             <figure className="bars">
               <figcaption>Later favourites found in ten suggestions</figcaption>
               <dl>
                 {MOVIESPHERE.recall.map(([label, value]) => (
-                  <div key={label}>
+                  <div key={label} style={{ "--share": value / best }}>
                     <dt>{label}</dt>
-                    <dd><i style={{ width: `${(value / best) * 100}%` }} /><b>{Math.round(value * 100)}%</b></dd>
+                    <dd>{Math.round(value * 100)}%</dd>
                   </div>
                 ))}
               </dl>
               <p>The trained model alone, on 25 held-out users. A small test, so read it as a direction.</p>
             </figure>
-            <p className="stack">{MOVIESPHERE.stack.join(", ")}</p>
-            <p className="links">
-              <Out href={LINKS.moviesphere}>Open MovieSphere</Out>
-              <Out href={LINKS.moviesphereCode}>Code on GitHub</Out>
-            </p>
           </div>
         </section>
 
-        <section id="more"><Shelf /></section>
+        <section id="more">
+          <h2>Five smaller projects</h2>
+          <Projects />
+        </section>
 
         <section id="experience">
-          <h2>Experience</h2>
-          <div className="notes">
-            {EXPERIENCE.map((job) => (
-              <article key={job.org}>
-                <h3>{job.org}</h3>
-                <p><b>{job.role}</b><br />{job.dates}</p>
-                <ul>{job.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              </article>
-            ))}
-          </div>
+          <h2>Where I’ve worked</h2>
+          {EXPERIENCE.map(({ org, role, dates, points: [first, ...rest] }) => (
+            <article key={org}>
+              <div>
+                <h3>{org}</h3>
+                <p>{role}</p>
+                <p className="stack">{dates}</p>
+              </div>
+              <div>
+                <p className="big">{first}</p>
+                <ul>{rest.map((p) => <li key={p}>{p}</li>)}</ul>
+              </div>
+            </article>
+          ))}
         </section>
 
-        <section id="skills" className="centre"><Skills /></section>
+        <section id="skills"><Skills /></section>
 
-        <section id="education" className="split">
+        <section id="education">
+          <div className="grade">
+            <p><b>{grade[0]}</b> {grade[1]}</p>
+          </div>
           <div className="words">
-            <h2>Education</h2>
-            <div>
-              <h3>{EDUCATION.school}</h3>
-              <p className="stack">{EDUCATION.degree}<br />{EDUCATION.dates}</p>
-            </div>
-            <p>{EDUCATION.courses}</p>
+            <h2>{EDUCATION.school}</h2>
+            <p>{EDUCATION.degree}<br />{EDUCATION.dates}</p>
+            <dl className="facts">
+              {facts.map(([n, label]) => <div key={n}><dt>{n}</dt><dd>{label}</dd></div>)}
+            </dl>
+            <p className="stack">{EDUCATION.courses}</p>
           </div>
-          <dl className="facts">
-            {EDUCATION.facts.map(([n, label]) => <div key={n}><dt>{n}</dt><dd>{label}</dd></div>)}
-          </dl>
         </section>
 
-        <section id="terminal" className="centre"><Terminal /></section>
+        <section id="terminal"><Terminal /></section>
 
-        <section id="contact" className="centre">
+        <section id="contact">
           <h2>Let’s build something.</h2>
           <p>I’m open to internships, collaborations and interesting problems in web and machine learning.</p>
           <a className="mail" href={`mailto:${PERSON.email}`}>{PERSON.email}</a>

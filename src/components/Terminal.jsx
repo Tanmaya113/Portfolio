@@ -67,8 +67,10 @@ export default function Terminal() {
 
   return (
     <>
-      <h2>Rather type?</h2>
-      <p>The same page, from a command line.</p>
+      <div className="words">
+        <h2>Rather type?</h2>
+        <p>The same page, from a command line. Try the suggestion.</p>
+      </div>
       <div className="term">
         <div className="screen" ref={screen} role="log" aria-label="Terminal output" tabIndex={0}>
           {log.map((entry, i) => (

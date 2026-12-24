@@ -10,7 +10,7 @@ if (!chrome) throw new Error("Chrome not found. Set CHROME to its path.");
 const root = fileURLToPath(new URL("..", import.meta.url));
 const tmp = mkdtempSync(join(tmpdir(), "og-"));
 const data = (file) => readFileSync(join(root, file)).toString("base64");
-const ring = (size, alpha) => `<i style="width:${size}px;height:${size}px;border-color:rgb(255 194 125 / ${alpha})"></i>`;
+const band = (size, colour) => `<i style="width:${size}px;height:${size}px;background:${colour}"></i>`;
 
 try {
   const page = join(tmp, "og.html"), png = join(tmp, "og.png");
@@ -19,11 +19,10 @@ try {
 * { margin: 0; box-sizing: border-box; }
 body { width: 1200px; height: 630px; position: relative; overflow: hidden; background: #081a1d; color: #fff6e6; font-family: SG; }
 i, img { position: absolute; left: 910px; top: 315px; transform: translate(-50%, -50%); border-radius: 50%; }
-i { border: 2px solid; }
 img { width: 440px; }
-h1 { position: absolute; left: 64px; top: 186px; font-size: 86px; line-height: .95; font-weight: 850; letter-spacing: -.045em; }
+h1 { position: absolute; left: 64px; top: 186px; font-size: 86px; line-height: .95; font-weight: 800; letter-spacing: -.045em; }
 p { position: absolute; left: 68px; top: 380px; font-size: 34px; line-height: 1.3; }
-</style>${ring(560, 0.45)}${ring(720, 0.28)}${ring(940, 0.14)}<img src="data:image/webp;base64,${data("src/assets/me.webp")}">
+</style>${band(1360, "#0b2328")}${band(960, "#0e2e34")}${band(620, "#143e45")}<img src="data:image/webp;base64,${data("src/assets/me.webp")}">
 <h1>Tanmaya<br>Raghuwanshi</h1><p>Web apps and<br>machine learning</p>`);
   // Headless Chrome paints less than the window it is given, so ask for more and crop.
   execFileSync(chrome, ["--headless=new", "--hide-scrollbars", `--user-data-dir=${join(tmp, "profile")}`, "--window-size=1216,740", `--screenshot=${png}`, pathToFileURL(page).href], { stdio: "ignore", timeout: 60_000 });
