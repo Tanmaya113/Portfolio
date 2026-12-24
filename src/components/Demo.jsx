@@ -1,35 +1,45 @@
 import { useState } from "react";
 import { DEMO } from "../data.js";
-import { tell } from "../room/bus.js";
+import brain from "../assets/photos/evident-0.webp";
+import wall from "../assets/photos/evident-1.webp";
+import everest from "../assets/photos/evident-2.webp";
 
-/** Evident's example speech. The monitor in the room marks the same claim. */
-export default function Demo() {
+const SCREENS = [brain, wall, everest];
+
+/** Evident's example speech. Picking a claim swaps the photograph of the monitor. */
+export default function Demo({ children }) {
   const [chosen, setChosen] = useState(0);
   const claim = DEMO.claims[chosen];
 
-  function choose(i) {
-    setChosen(i);
-    tell("claim", i);
-  }
-
   return (
-    <div className="demo">
-      <p>Pick a claim. The monitor checks it with you.</p>
-      <ul>
-        {DEMO.text.filter((part) => part.text).map((part) => (
-          <li key={part.claim}>
-            <button type="button" aria-pressed={part.claim === chosen} onClick={() => choose(part.claim)}>
-              {part.text[0].toUpperCase() + part.text.slice(1)}
-            </button>
-          </li>
+    <>
+      <div className="photo stack-of">
+        {SCREENS.map((src, i) => (
+          <img key={src} src={src} data-on={i === chosen || undefined} width="1200" height="880" loading="lazy" decoding="async"
+            alt={i === chosen ? `A monitor running Evident. It marks the claim and says: ${claim.verdict}.` : ""} />
         ))}
-      </ul>
-      <p className="verdict" data-tone={claim.tone} aria-live="polite">
-        <strong>{claim.verdict}.</strong> {claim.why}{" "}
-        <a href={`https://en.wikipedia.org/wiki/${claim.source.replaceAll(" ", "_")}`} target="_blank" rel="noopener noreferrer">
-          Source: Wikipedia
-        </a>
-      </p>
-    </div>
+      </div>
+      <div className="words">
+        {children}
+        <div className="demo">
+          <p>Pick a claim and watch the monitor.</p>
+          <ul>
+            {DEMO.text.filter((part) => part.text).map((part) => (
+              <li key={part.claim}>
+                <button type="button" aria-pressed={part.claim === chosen} onClick={() => setChosen(part.claim)}>
+                  {part.text[0].toUpperCase() + part.text.slice(1)}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="verdict" data-tone={claim.tone} aria-live="polite">
+            <strong>{claim.verdict}.</strong> {claim.why}{" "}
+            <a href={`https://en.wikipedia.org/wiki/${claim.source.replaceAll(" ", "_")}`} target="_blank" rel="noopener noreferrer">
+              Source: Wikipedia
+            </a>
+          </p>
+        </div>
+      </div>
+    </>
   );
 }

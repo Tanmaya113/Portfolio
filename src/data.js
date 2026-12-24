@@ -23,7 +23,7 @@ export const LINKS = {
   moviesphereCode: `${GH}/MovieSphere`,
 };
 
-// The example speech from Evident's own home page. The page and the 3D monitor both show it.
+// The example speech from Evident's own home page. The page and the photographed monitor both show it.
 export const DEMO = {
   text: [
     "They told us ",
@@ -56,34 +56,39 @@ export const MOVIESPHERE = {
 
 export const MORE = [
   {
+    photo: "freight",
     name: "Freight rate prediction",
     href: `${GH}/Test-results-ENA/tree/main/Ml_assesment`,
     text: "Predicts freight prices by combining LightGBM, XGBoost and ExtraTrees. Average error of 2.97% on two held-out months.",
-    stack: "Python, LightGBM, XGBoost",
+    stack: ["Python", "LightGBM", "XGBoost"],
   },
   {
+    photo: "cricauction",
     name: "CricAuction",
     href: `${GH}/CricAuction`,
     text: "A live IPL-style auction room. Bids, the timer and sales reach every team at once, using the 2025 player list.",
-    stack: "React, Express, Socket.IO, MongoDB",
+    stack: ["React", "Express", "Socket.IO", "MongoDB"],
   },
   {
+    photo: "moviemind",
     name: "MovieMind",
     href: `${GH}/MovieMind`,
     text: "Compares five models, from KNN to SVM, at predicting movie ratings, with a small web app to try them.",
-    stack: "Python, scikit-learn, Flask",
+    stack: ["Python", "scikit-learn", "Flask"],
   },
   {
+    photo: "auralysis",
     name: "Auralysis",
     href: `${GH}/Auralysis`,
     text: "An early experiment in telling AI-generated music from human music. It needs a larger, balanced dataset before its results mean much.",
-    stack: "Python, PyTorch, librosa",
+    stack: ["Python", "PyTorch", "librosa"],
   },
   {
+    photo: "netsnoop",
     name: "NetSnoop",
     href: `${GH}/NetSnoop`,
     text: "A command-line packet sniffer that logs network traffic and counts it by protocol.",
-    stack: "Python, Scapy",
+    stack: ["Python", "Scapy"],
   },
 ];
 
@@ -126,15 +131,9 @@ export const EDUCATION = {
 };
 
 export const SKILLS = [
-  ["Languages", "Python, TypeScript, JavaScript, Java, C, C++"],
-  ["Web", "React, Next.js, Node.js, NestJS, Express, Tailwind CSS"],
-  ["Machine learning", "PyTorch, TensorFlow, scikit-learn, LightGBM, XGBoost, recommenders, LLMs, retrieval (RAG)"],
-  ["Data", "PostgreSQL, MongoDB, MySQL, Prisma"],
-  ["Tools", "Docker, Git, GitHub Actions, Linux, Postman, Figma, Photoshop, MATLAB"],
-];
-
-// Book spines on the 3D shelf, top row first.
-export const SHELF = [
-  ["Python", "TypeScript", "JavaScript", "Java", "C / C++", "PyTorch", "TensorFlow", "scikit-learn", "XGBoost", "RAG"],
-  ["React", "Next.js", "Node.js", "NestJS", "Express", "PostgreSQL", "MongoDB", "Prisma", "Docker", "GitHub Actions"],
+  ["Languages", ["Python", "TypeScript", "JavaScript", "Java", "C", "C++"]],
+  ["Web", ["React", "Next.js", "Node.js", "NestJS", "Express", "Tailwind CSS"]],
+  ["Machine learning", ["PyTorch", "TensorFlow", "scikit-learn", "LightGBM", "XGBoost", "Recommenders", "LLMs", "Retrieval (RAG)"]],
+  ["Data", ["PostgreSQL", "MongoDB", "MySQL", "Prisma"]],
+  ["Tools", ["Docker", "Git", "GitHub Actions", "Linux", "Postman", "Figma", "Photoshop", "MATLAB"]],
 ];

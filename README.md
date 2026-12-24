@@ -2,9 +2,9 @@
 
 My portfolio: https://tanmaya-portfolio-website.netlify.app/
 
-It is my room at 2 am, in 3D. Scrolling walks the camera to each project, and by the end the sun is up. The monitor runs [Evident](https://github.com/Tanmaya113/Evident), the TV plays [MovieSphere](https://github.com/Tanmaya113/MovieSphere), the other projects are toys on the shelf and my skills are the books.
+A dark, one-screen-per-section page that starts at my desk at 2 am and ends at sunrise. The pictures are photographs of a 3D room built from simple shapes in `studio/`. They are taken ahead of time, so visitors load no 3D and scrolling stays smooth.
 
-The text is ordinary HTML, so it works without 3D or JavaScript. The room loads after it, is drawn from simple shapes in code, and only redraws when something moves.
+The text is ordinary HTML, so it can be read without JavaScript.
 
 ## Run it
 
@@ -24,12 +24,13 @@ npm run lint
 |---|---|---|
 | Text, projects, jobs, skills, links | `src/data.js` | `npm run build` |
 | Résumés (PDF) | `scripts/resumes.mjs` | `npm run resumes` |
-| The room | `src/room/scene.js` (objects, light, camera stops), `src/room/paint.js` (screens, notes, spines) | `npm run build`, `npm run poster`, `npm run build` |
+| The 3D room and its photographs | `studio/scene.js` (objects, light, camera), `studio/paint.js` (screens, notes, spines), `studio/studio.js` (list of photos) | `npm run photos`, `npm run build` |
+| Skill logos | `src/icons.js` | `npm run build` |
 | Page look | `src/index.css` | `npm run build` |
 | Title, description, structured data | `index.html` | `npm run build` |
 
-`npm run resumes` prints the PDFs with Chrome or Edge. `npm run poster` photographs the room for the loading picture and the link preview, and also needs ffmpeg. Set `CHROME` to the browser's path if it isn't found.
+`npm run resumes` prints the PDFs with Chrome or Edge. `npm run photos` takes the pictures and the link preview with Chrome. Set `CHROME` to the browser's path if it isn't found.
 
 If the site moves to another address, change it in `src/data.js`, `index.html`, `public/robots.txt` and `public/sitemap.xml`.
 
-Built with React, three.js and Vite, hosted on Netlify.
+Built with React and Vite, with three.js for the photographs, hosted on Netlify.

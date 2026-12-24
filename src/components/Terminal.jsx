@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { LINKS, PERSON, SKILLS } from "../data.js";
-import { tell } from "../room/bus.js";
 
 const SECTIONS = { work: "evident", projects: "more", experience: "experience", education: "education", skills: "skills", contact: "contact" };
 const HELP = [
@@ -25,7 +24,7 @@ function run(raw) {
   if (cmd === "whoami" || cmd === "about") return ["tanmaya_raghuwanshi", "B.Tech IT '27, Manipal University Jaipur. Machine learning."];
   if (cmd === "ls") return ["projects/  experience  education  skills  contact"];
   if (cmd === "socials") return [PERSON.github, PERSON.linkedin, PERSON.instagram, PERSON.email];
-  if (cmd === "skills") return SKILLS.map(([group, list]) => `${group}: ${list}`);
+  if (cmd === "skills") return SKILLS.map(([group, list]) => `${group}: ${list.join(", ")}`);
   if (cmd === "projects") return [`Evident      ${LINKS.evident}`, `MovieSphere  ${LINKS.moviesphere}`, "Type 'work' to see them."];
   if (cmd === "sudo hire tanmaya") {
     go("contact");
@@ -46,7 +45,6 @@ export default function Terminal() {
 
   useEffect(() => {
     screen.current.scrollTop = screen.current.scrollHeight;
-    tell("term", log.flatMap((entry) => [`$ ${entry.cmd}`, ...entry.out]));
   }, [log]);
 
   function submit(e) {
@@ -69,8 +67,8 @@ export default function Terminal() {
 
   return (
     <>
-      <h2 id="term-title">Rather type?</h2>
-      <p>This is wired to the laptop on the desk.</p>
+      <h2>Rather type?</h2>
+      <p>The same page, from a command line.</p>
       <div className="term">
         <div className="screen" ref={screen} role="log" aria-label="Terminal output" tabIndex={0}>
           {log.map((entry, i) => (

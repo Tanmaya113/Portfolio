@@ -1,44 +1,49 @@
-// The room at 2 am. Everything is built from simple shapes, so there are no models to download.
+// The room at 2 am, built from simple shapes. The site only shows photographs of it: see scripts/photos.mjs.
 import {
   ACESFilmicToneMapping, AdditiveBlending, BoxGeometry, CircleGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight,
   Group, HemisphereLight, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry,
-  PointLight, Raycaster, Scene, SphereGeometry, SRGBColorSpace, TextureLoader, TorusGeometry, Vector2, Vector3, WebGLRenderer,
+  PointLight, Scene, SphereGeometry, SRGBColorSpace, TextureLoader, TorusGeometry, Vector3, WebGLRenderer,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { DEMO, EXPERIENCE, SHELF } from "../data.js";
-import { listen } from "./bus.js";
+import { DEMO, EXPERIENCE } from "../src/data.js";
 import * as paint from "./paint.js";
-import picks from "../assets/moviesphere-picks.webp";
+import picks from "../src/assets/moviesphere-picks.webp";
 
-const { clamp, damp, lerp, smoothstep } = MathUtils;
+const { lerp } = MathUtils;
 
-// Where the camera looks for each page section: what to look at, from which side, and how much must fit.
+// Book spines, top row first.
+const SHELF = [
+  ["Python", "TypeScript", "JavaScript", "Java", "C / C++", "PyTorch", "TensorFlow", "scikit-learn", "XGBoost", "RAG"],
+  ["React", "Next.js", "Node.js", "NestJS", "Express", "PostgreSQL", "MongoDB", "Prisma", "Docker", "GitHub Actions"],
+];
+
+// What to look at, from which side, and how much must fit.
 const VIEWS = {
-  hero: { at: [0.15, 1.15, 0.8], from: [0.5, 0.4, 1], fit: [6.3, 3.6] },
-  evident: { at: [0, 1.2, 0.34], from: [0.1, 0.06, 1], fit: [1.3, 0.95] },
-  moviesphere: { at: [2.25, 1.02, 0.3], from: [-0.12, 0.08, 1], fit: [1.5, 1.1] },
-  more: { at: [-2.75, 1.63, 1.9], from: [1, 0.12, 0.08], fit: [1.8, 0.8] },
-  experience: { at: [0, 2.2, 0.05], from: [-0.1, -0.08, 1], fit: [1.5, 1] },
-  education: { at: [-2.75, 2.15, 1.9], from: [1, 0.05, 0.12], fit: [1.8, 1] },
-  skills: { at: [-2.75, 0.98, 1.9], from: [1, 0.1, -0.08], fit: [1.8, 1.15] },
-  terminal: { at: [0.88, 0.94, 0.48], from: [-0.3, 0.32, 1], fit: [0.8, 0.6] },
-  contact: { at: [-1.95, 1.68, 0], from: [0.16, 0.02, 1], fit: [1.7, 1.9] },
+  room: { at: [-0.62, 1.42, 0.35], from: [0.34, 0.2, 1], fit: [3.5, 3.5] },
+  wide: { at: [-0.3, 1.5, 0.8], from: [0.5, 0.4, 1], fit: [9.2, 5] },
+  evident: { at: [0, 1.16, 0.34], from: [0.16, 0.08, 1], fit: [1.36, 1] },
+  moviesphere: { at: [2.25, 1.0, 0.3], from: [-0.2, 0.1, 1], fit: [1.6, 1.12] },
+  shelf: { at: [-2.75, 1.85, 1.9], from: [1, 0.08, 0.2], fit: [1.75, 1.3] },
+  window: { at: [-1.95, 1.68, 0], from: [0.1, 0.02, 1], fit: [2.15, 2.15] },
+  freight: { at: [-2.8, 1.6, 2.52], from: [1, 0.22, 0.25], fit: [0.56, 0.36] },
+  cricauction: { at: [-2.8, 1.6, 2.21], from: [1, 0.22, 0.18], fit: [0.56, 0.36] },
+  moviemind: { at: [-2.8, 1.6, 1.9], from: [1, 0.22, -0.2], fit: [0.56, 0.36] },
+  auralysis: { at: [-2.8, 1.6, 1.5899999999999999], from: [1, 0.22, -0.18], fit: [0.56, 0.36] },
+  netsnoop: { at: [-2.8, 1.6, 1.2799999999999998], from: [1, 0.22, -0.25], fit: [0.56, 0.36] },
 };
 const FOV = 36;
 
-export function createRoom(el, { onReady, onTime, still }) {
-  const small = window.innerWidth < 860;
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const renderer = new WebGLRenderer({ canvas: el, antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: still });
+export async function openStudio() {
+  const el = document.createElement("canvas");
+  await document.fonts.load('700 20px "Schibsted Grotesk Variable"');
+  const film = await new TextureLoader().loadAsync(picks);
+  const renderer = new WebGLRenderer({ canvas: el, antialias: true, preserveDrawingBuffer: true });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
-  renderer.shadowMap.enabled = !small;
+  renderer.shadowMap.enabled = true;
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 0.05, 40);
-  const nightSky = new Color("#081a1d");
-  const dawnSky = new Color("#40353f");
-  scene.background = nightSky.clone();
+  scene.background = new Color("#081a1d");
 
   /* ---------- helpers ---------- */
   const cache = {};
@@ -185,7 +190,6 @@ export function createRoom(el, { onReady, onTime, still }) {
   for (const x of [-0.38, 0.38]) add(tv, box(0.7, 0.32, 0.02), mat("#e2aa78", 0.55), x, 0.3, 0.21);
   add(tv, box(1.36, 0.86, 0.06, 0.03), dark, 0, 1.03, 0);
   add(tv, box(0.5, 0.03, 0.2), dark, 0, 0.53, 0);
-  const film = new TextureLoader().load(picks, () => redraw());
   film.colorSpace = SRGBColorSpace;
   film.anisotropy = 8;
   add(tv, new PlaneGeometry(1.28, 0.79), glow(film), 0, 1.035, 0.0315);
@@ -292,8 +296,8 @@ export function createRoom(el, { onReady, onTime, still }) {
   front.position.set(3, 4, 6);
   const lampLight = new PointLight("#ffa45c", 7, 7, 1.7);
   lampLight.position.set(-0.76, 1.42, 0.62);
-  lampLight.castShadow = !small;
-  lampLight.shadow.mapSize.set(1024, 1024);
+  lampLight.castShadow = true;
+  lampLight.shadow.mapSize.set(2048, 2048);
   lampLight.shadow.bias = -0.004;
   lampLight.shadow.radius = 5;
   const shelfLight = new PointLight("#ffbd82", 2.2, 3.4, 1.6);
@@ -304,216 +308,45 @@ export function createRoom(el, { onReady, onTime, still }) {
   tvLight.position.set(2.25, 1.05, 0.95);
   scene.add(fill, front, lampLight, shelfLight, screenLight, tvLight);
   for (const child of lamp.children) child.castShadow = false;
-  renderer.shadowMap.autoUpdate = false;
 
-  // Join the still shapes of each object that share a material. It cuts the work per frame to a fraction.
-  const groups = [];
-  scene.traverse((o) => { if (!o.isMesh && !o.isLight) groups.push(o); });
-  for (const g of groups) {
-    const same = new Map();
-    for (const m of g.children) {
-      if (!m.isMesh || m.material.isMeshBasicMaterial) continue;
-      const key = m.material.uuid + m.castShadow;
-      same.set(key, [...(same.get(key) ?? []), m]);
-    }
-    for (const list of same.values()) {
-      if (list.length < 2) continue;
-      const parts = list.map((m) => {
-        m.updateMatrix();
-        return (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone()).applyMatrix4(m.matrix);
-      });
-      const joined = new Mesh(mergeGeometries(parts), list[0].material);
-      joined.castShadow = joined.receiveShadow = list[0].castShadow;
-      for (const m of list) { g.remove(m); m.geometry.dispose(); }
-      parts.forEach((part) => part.dispose());
-      g.add(joined);
-    }
-  }
+  const onBulb = new Color("#ffe2b0");
+  bulb.material.color.copy(onBulb);
+  [...notes, ...spines].forEach((draw) => draw());
+  lapScreen.paint(["$ whoami", "tanmaya_raghuwanshi", "$ npm run build", "built in 380ms", "$ git push"], true);
 
-  /* ---------- state ---------- */
-  const sections = [...document.querySelectorAll("[data-view]")];
-  const labels = [...document.querySelectorAll("[data-pin]")].map((node) => {
-    const at = { evident: [0, 1.66, 0.3], moviesphere: [2.25, 1.56, 0.3], more: [-2.7, 1.25, 1.9], experience: [0, 2.72, 0], education: [-2.75, 2.45, 1.9], contact: [-1.95, 2.55, 0] }[node.dataset.pin];
-    return { node, at: new Vector3(...at) };
-  });
-  let width = 1, height = 1, wide = true, target = 0, now = -1, dirty = true, raf = 0, last = 0, lampOn = 1, lampLevel = 1;
-  let demo = { chosen: 0, start: -1e4 }, term = [], blink = true, lifted = -1, minutes = -1;
-  const pointer = new Vector2(), drift = new Vector2(), spot = new Vector3(), look = new Vector3(), pin = new Vector3();
-  const views = sections.map((s) => ({ ...VIEWS[s.dataset.view], name: s.dataset.view, side: s.dataset.side === "right" ? 1 : -1, pos: new Vector3(), look: new Vector3(), shift: 0 }));
-
-  function measure() {
-    width = el.clientWidth;
-    height = el.clientHeight;
-    wide = window.innerWidth >= 860;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, wide ? 1.75 : 2));
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    const panel = wide ? Math.min(width * 0.46, 540) : 0;
+  /** Takes one picture. `morning` runs from 0 (2 am) to 1 (sunrise), `claim` is the one Evident has marked. */
+  return function photograph({ view, w, h, morning = 0, minutes = 120, claim = 0 }) {
+    const { at, from, fit } = VIEWS[view];
+    const toy = ["freight", "cricauction", "moviemind", "auralysis", "netsnoop"].indexOf(view);
+    toys.forEach((t, i) => { t.visible = toy < 0 || i === toy; });
+    plant.visible = view !== "moviesphere";
+    renderer.toneMappingExposure = toy < 0 ? 1.15 : 1.9;
+    renderer.setPixelRatio(1);
+    renderer.setSize(w * 2, h * 2, false); // twice the size, scaled down afterwards for smooth edges
+    camera.aspect = w / h;
     const tan = Math.tan((FOV * Math.PI) / 360);
-    for (const v of views) {
-      // On wide screens the text covers one side, so the subject has to fit in what is left.
-      const covered = v.name === "hero" ? panel * 1.1 : panel;
-      const dist = Math.max(v.fit[0] / (2 * tan * camera.aspect * (1 - covered / width)), v.fit[1] / (2 * tan * (wide ? 0.82 : 0.9)));
-      v.look.set(...v.at);
-      v.pos.set(...v.from).normalize().multiplyScalar(dist).add(v.look);
-      v.shift = (v.side * covered) / 2;
-    }
-    scroll();
-    dirty = true;
-  }
-
-  // 0 at the first section, 1 at the second and so on. It moves while a section slides into place.
-  function scroll() {
-    const vh = window.innerHeight;
-    const line = wide ? 0.95 : 1;
-    target = 0;
-    for (let i = 1; i < sections.length; i++) target += clamp((vh * line - sections[i].getBoundingClientRect().top) / (vh * 0.55), 0, 1);
-    if (still) target = 0;
-    if (calm) target = Math.round(target);
-    wake();
-  }
-
-  function place() {
-    const i = Math.min(Math.floor(now), views.length - 2);
-    const t = smoothstep(now - i, 0, 1);
-    const a = views[i], b = views[i + 1];
-    spot.lerpVectors(a.pos, b.pos, t);
-    look.lerpVectors(a.look, b.look, t);
-    // Swing out into the room between two close-ups, so the camera never cuts through furniture.
-    const out = Math.sin(t * Math.PI) * 0.22 * a.look.distanceTo(b.look);
-    spot.x += out * 0.5;
-    spot.z += out;
-    camera.position.copy(spot);
-    camera.position.x += drift.x * 0.12;
-    camera.position.y += drift.y * 0.08;
+    const look = new Vector3(...at);
+    camera.position.set(...from).normalize().multiplyScalar(Math.max(fit[0] / (2 * tan * camera.aspect), fit[1] / (2 * tan))).add(look);
     camera.lookAt(look);
-    camera.setViewOffset(width, height, lerp(a.shift, b.shift, t), 0, width, height);
+    camera.updateProjectionMatrix();
 
-    const p = now / (views.length - 1);
-    const morning = smoothstep(p, 0.72, 1);
     dawnPane.material.opacity = morning;
     beam.material.opacity = morning * 0.3;
-    scene.background.lerpColors(nightSky, dawnSky, morning);
     fill.intensity = lerp(0.75, 1.7, morning);
     front.intensity = lerp(0.5, 1.6, morning);
-    front.color.set("#9fc4ff").lerp(spotColor, morning);
-    lampLight.intensity = 7 * lampLevel * lerp(1, 0.5, morning);
-    bulb.material.color.setScalar(1).lerpColors(offBulb, onBulb, lampLevel);
+    front.color.set("#9fc4ff").lerp(new Color("#ffc9a0"), morning);
+    lampLight.intensity = lerp(7, 3.5, morning);
+    hands[0].rotation.z = (-minutes / 720) * Math.PI * 2;
+    hands[1].rotation.z = (-minutes / 60) * Math.PI * 2;
+    evidentScreen.paint(DEMO, claim, 1);
+    renderer.render(scene, camera);
 
-    const clockMinutes = Math.round(120 + p * 250); // 2:00 am to 6:10 am
-    hands[0].rotation.z = (-clockMinutes / 720) * Math.PI * 2;
-    hands[1].rotation.z = (-clockMinutes / 60) * Math.PI * 2;
-    if (clockMinutes !== minutes) onTime(`${Math.floor(clockMinutes / 60)}:${String(clockMinutes % 60).padStart(2, "0")} am`);
-    minutes = clockMinutes;
-
-    camera.updateMatrixWorld();
-    for (const { node, at } of labels) {
-      pin.copy(at).project(camera);
-      node.style.transform = `translate(${((pin.x + 1) / 2) * width}px, ${((1 - pin.y) / 2) * height}px) translate(-50%, -100%)`;
-    }
-    document.documentElement.toggleAttribute("data-exploring", now > 0.12);
-  }
-  const spotColor = new Color("#ffc9a0"), onBulb = new Color("#ffe2b0"), offBulb = new Color("#5c4a3c");
-
-  function frameLoop(time) {
-    raf = 0;
-    const dt = Math.min((time - last) / 1000, 0.05);
-    last = time;
-    let moving = false;
-    const glide = (value, goal, speed, eps) => {
-      if (Math.abs(goal - value) < eps) return goal;
-      moving = true;
-      return calm ? goal : damp(value, goal, speed, dt);
-    };
-    now = now < 0 ? target : glide(now, target, 5.5, 0.0008);
-    drift.x = glide(drift.x, calm || !wide ? 0 : pointer.x, 3, 0.002);
-    drift.y = glide(drift.y, calm || !wide ? 0 : pointer.y, 3, 0.002);
-    lampLevel = glide(lampLevel, lampOn, 12, 0.01);
-    toys.forEach((t, i) => {
-      t.position.y = glide(t.position.y, i === lifted ? 0.05 : 0, 10, 0.0008);
-      t.rotation.y = glide(t.rotation.y, i === lifted ? 0.6 : 0, 8, 0.004);
-    });
-    const sweep = calm ? 1 : clamp((time - demo.start) / 550, 0, 1);
-    if (!demo.done) {
-      evidentScreen.paint(DEMO, demo.chosen, 1 - (1 - sweep) ** 3);
-      demo.done = sweep === 1;
-      moving = true;
-    }
-    if (moving || dirty) {
-      dirty = false;
-      place();
-      renderer.render(scene, camera);
-    }
-    if (moving) wake();
-  }
-  function wake() {
-    if (raf || document.hidden) return;
-    if (performance.now() - last > 200) last = performance.now() - 16;
-    raf = requestAnimationFrame(frameLoop);
-  }
-  const redraw = () => { dirty = true; wake(); };
-
-  /* ---------- input ---------- */
-  const ray = new Raycaster(), cursor = new Vector2();
-  function hitName(e) {
-    const r = el.getBoundingClientRect();
-    cursor.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
-    ray.setFromCamera(cursor, camera);
-    let o = ray.intersectObjects(scene.children, true)[0]?.object;
-    while (o && !o.userData.go) o = o.parent;
-    return o?.userData.go;
-  }
-  const off = new AbortController();
-  const on = (node, type, fn) => node.addEventListener(type, fn, { signal: off.signal, passive: true });
-  on(window, "scroll", scroll);
-  on(window, "pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    pointer.set((e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2);
-    if (e.target === el) el.style.cursor = hitName(e) ? "pointer" : "";
-    wake();
-  });
-  on(el, "click", (e) => {
-    const name = hitName(e);
-    if (name === "lamp") { lampOn = 1 - lampOn; wake(); }
-    else if (name) document.getElementById(name)?.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
-  });
-  const deaf = [
-    listen("claim", (i) => { demo = { chosen: i, start: performance.now() }; wake(); }),
-    listen("toy", (i) => { lifted = i; wake(); }),
-    listen("term", (lines) => { term = lines; lapScreen.paint(term, blink); redraw(); }),
-  ];
-  on(document, "visibilitychange", redraw);
-  const blinker = calm ? 0 : setInterval(() => {
-    if (views[Math.round(now)]?.name !== "terminal") return;
-    blink = !blink;
-    lapScreen.paint(term, blink);
-    redraw();
-  }, 530);
-  const size = new ResizeObserver(measure);
-  size.observe(el);
-
-  /* ---------- start ---------- */
-  const paintAll = () => {
-    lapScreen.paint(term, true);
-    [...notes, ...spines].forEach((draw) => draw());
-    demo.done = false;
-    redraw();
-  };
-  document.fonts.load('700 20px "Schibsted Grotesk Variable"').catch(() => {}).then(() => {
-    if (off.signal.aborted) return;
-    paintAll();
-    measure();
-    renderer.shadowMap.needsUpdate = true;
-    requestAnimationFrame(() => requestAnimationFrame(onReady));
-  });
-
-  return () => {
-    off.abort();
-    deaf.forEach((stop) => stop());
-    size.disconnect();
-    clearInterval(blinker);
-    cancelAnimationFrame(raf);
-    scene.traverse((o) => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); });
-    renderer.dispose();
+    const out = document.createElement("canvas");
+    out.width = w;
+    out.height = h;
+    const ctx = out.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(el, 0, 0, w, h);
+    return out;
   };
 }
