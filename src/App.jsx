@@ -1,4 +1,5 @@
 import Demo from "./components/Demo.jsx";
+import Orbit from "./components/Orbit.jsx";
 import Projects from "./components/Projects.jsx";
 import Skills from "./components/Skills.jsx";
 import Terminal from "./components/Terminal.jsx";
@@ -28,12 +29,14 @@ export default function App() {
       </header>
       <main>
         <section id="hero">
-          <div className="halo" aria-hidden="true"><i /><i /><i className="ring" /></div>
+          <Orbit />
           <h1>{PERSON.name.split(" ").flatMap((word, i) => [i > 0 && " ", <span key={word} className="mask"><span>{word}</span></span>])}</h1>
           <div className="intro">
-            <p>I build web apps and train the models behind them.</p>
+            <p className="role">{PERSON.role}</p>
+            <p>B.Tech student at Manipal University Jaipur, open to internships.</p>
             <p className="actions">
-              <Out className="btn solid" href={RESUMES.sde}>Software résumé</Out>
+              <a className="btn solid" href={`mailto:${PERSON.email}`}>Email me</a>
+              <Out className="btn" href={RESUMES.sde}>Software résumé</Out>
               <Out className="btn" href={RESUMES.ml}>AI / ML résumé</Out>
             </p>
           </div>

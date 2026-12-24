@@ -56,16 +56,23 @@ section { position: relative; padding: clamp(64px, 7vw, 108px) var(--side); over
 
 /* Opening: my name on the left, a neon ring opening on the right. */
 #hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--top) + 24px) var(--side) 40px; isolation: isolate; }
-.halo { --size: min(42vw, 68svh, 620px); position: absolute; z-index: -1; width: var(--size); aspect-ratio: 1; right: max(-7vw, calc(var(--side) - 170px)); top: calc(50% + var(--top) / 2 - var(--size) / 2); }
+.halo { --size: min(40vw, 64svh, 560px); position: absolute; z-index: -1; width: var(--size); aspect-ratio: 1; right: max(58px, var(--side) * .6); top: calc(50% + var(--top) / 2 - var(--size) / 2); }
 .halo i { position: absolute; inset: 0; border-radius: 50%; background: #0a111d; scale: 1.5; }
 .halo i:nth-child(2) { background: radial-gradient(circle at 62% 30%, #15294a, #0c1524 62%); box-shadow: 0 0 110px rgb(43 157 255 / .2); scale: 1; }
 .halo .ring { inset: -4%; scale: 1; background: conic-gradient(from 200deg, transparent 8%, var(--neon) 62%, var(--bright) 78%, transparent 79%); mask: radial-gradient(closest-side, transparent 98%, #000 98.4%); }
+/* A dark gap around each logo makes the ring look threaded through it. */
+.orbit { position: absolute; inset: 0; }
+.orbit li { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; }
+.orbit span { display: grid; place-items: center; height: 100%; border-radius: 50%; background: var(--panel); box-shadow: 0 0 0 6px var(--deep); }
+.orbit svg { width: 28px; height: 28px; fill: var(--ink); }
 .mask { display: inline-block; clip-path: inset(-.12em -.12em -.26em); }
 .mask > span { display: inline-block; }
 #hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: .98; letter-spacing: -.04em; }
 #hero h1 .mask { display: table; }
-.intro { display: grid; gap: 28px; margin-top: 24px; }
-.intro > p:first-child { font-size: 21px; line-height: 1.4; }
+.intro { display: grid; gap: 8px; margin-top: 24px; }
+.role { font-size: 22px; line-height: 1.35; font-weight: 600; }
+.role + p { color: var(--muted); }
+.intro .actions { margin-top: 20px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 99px; background: var(--ink); color: var(--dark); font-weight: 700; text-decoration: none; transition: background .2s; }
 .btn:hover { background: #fff; }
@@ -180,11 +187,15 @@ section { position: relative; padding: clamp(64px, 7vw, 108px) var(--side); over
   .top nav a { padding: 11px 8px; }
   #hero { padding-bottom: 76px; }
   #hero { justify-content: flex-end; }
-  .halo { --size: min(82vw, 46svh); right: -14vw; top: calc(var(--top) + 5svh); }
+  /* In the page flow here, so the logos can never touch the name. */
+  .halo { --size: clamp(140px, 100svh - 500px, min(66vw, 380px)); position: relative; right: auto; top: auto; align-self: center; margin-block: auto; flex: none; }
+  #hero h1 { margin-top: 40px; }
+  .orbit li { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+  .orbit svg { width: 21px; height: 21px; }
   #hero h1 { font-size: clamp(42px, 12vw, 64px); }
-  .intro { gap: 22px; margin-top: 18px; }
-  .intro > p:first-child { font-size: 19px; }
-  .actions { gap: 8px; flex-wrap: nowrap; width: 100%; }
+  .intro { margin-top: 16px; }
+  .role { font-size: 19px; }
+  .actions { gap: 8px; }
   .btn { padding: 0 min(17px, 3.6vw); font-size: min(16px, 4.2vw); min-height: 52px; white-space: nowrap; }
   .verdict, #moviesphere, #experience article, #experience ul, .tools > div, #education, #terminal { grid-template-columns: 1fr; }
   .screen-shot { width: calc(100% + 2 * var(--side)); max-width: none; margin-inline: calc(var(--side) * -1); border-radius: 0; aspect-ratio: 1.15; object-fit: cover; object-position: 0 0; }
@@ -200,6 +211,24 @@ section { position: relative; padding: clamp(64px, 7vw, 108px) var(--side); over
   #contact::before { --size: min(82vw, 46svh); right: -14vw; top: calc(var(--top) + 5svh); }
   .mail { font-size: min(24px, 5.6vw); }
 }
+@media (min-width: 860px) and (max-width: 1180px) {
+  .halo { --size: min(34vw, 60svh); right: calc(var(--side) + 8px); }
+  .intro { max-width: 46vw; }
+  .orbit li { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+}
+@media (max-width: 859px) and (max-height: 700px) {
+  .orbit li { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+  .orbit span { box-shadow: 0 0 0 4px var(--deep); }
+  .orbit svg { width: 18px; height: 18px; }
+  #hero { padding: calc(var(--top) + 30px) var(--side) 66px; }
+  .halo { --size: 124px; }
+  #hero h1 { font-size: 40px; margin-top: 30px; }
+  .intro { margin-top: 10px; gap: 4px; }
+  .role { font-size: 17px; }
+  .role + p { font-size: 15px; }
+  .intro .actions { margin-top: 10px; }
+  .btn { min-height: 46px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { transition: none !important; animation: none !important; }
@@ -213,6 +242,10 @@ section { position: relative; padding: clamp(64px, 7vw, 108px) var(--side); over
   .halo .ring { animation: draw 1.5s .1s var(--out) backwards; }
   #hero .mask > span { animation: up .95s .15s var(--out) both; }
   #hero .mask + .mask > span { animation-delay: .23s; }
+  .orbit { animation: orbit-in 1.6s .1s var(--out) backwards; }
+  .orbit span { animation: orbit-in-level 1.6s .1s var(--out) backwards; }
+  @keyframes orbit-in { from { opacity: 0; transform: rotate(-110deg) scale(.8); } }
+  @keyframes orbit-in-level { from { transform: rotate(110deg); } }
   .intro { animation: arrive .8s .4s var(--out) both; }
   .answer strong { animation: arrive .5s var(--out); }
   .answer p { animation: arrive .5s .06s var(--out) both; }
@@ -224,6 +257,11 @@ section { position: relative; padding: clamp(64px, 7vw, 108px) var(--side); over
     .halo { view-timeline: --hero; }
     .halo i { animation: open 1.2s var(--out) backwards, widen linear both; animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
     .halo .ring { animation: draw 1.5s .1s var(--out) backwards, turn linear both; animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
+    /* The logos turn back by the same angle, so they stay upright. */
+    .orbit { animation: orbit-in 1.6s .1s var(--out) backwards, orbit linear both; animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
+    .orbit span { animation: orbit-in-level 1.6s .1s var(--out) backwards, orbit-level linear both; animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
+    @keyframes orbit { to { transform: rotate(160deg); } }
+    @keyframes orbit-level { to { transform: rotate(-160deg); } }
     @keyframes widen { to { transform: scale(1.35); } }
     @keyframes turn { to { transform: rotate(220deg) scale(1.12); } }
     #moviesphere h2, #more h2, #experience > *, .tools > div, .below > * { animation: float linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }

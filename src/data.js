@@ -6,6 +6,7 @@ const GH = "https://github.com/Tanmaya113";
 
 export const PERSON = {
   name: "Tanmaya Raghuwanshi",
+  role: "Full stack and machine learning developer",
   email: "tanmayaraghuwanshi@gmail.com",
   github: GH,
   linkedin: "https://www.linkedin.com/in/tanmayaraghuwanshi/",
