@@ -18,10 +18,10 @@ try {
 @font-face { font-family: SG; src: url(data:font/woff2;base64,${data("node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2")}); font-weight: 400 900; }
 * { margin: 0; box-sizing: border-box; }
 body { width: 1200px; height: 630px; position: relative; overflow: hidden; background: #06080d; color: #f1f5fb; font-family: SG; }
-i, b { position: absolute; left: 890px; top: 250px; transform: translate(-50%, -50%); border-radius: 50%; }
+i, b { position: absolute; left: 960px; top: 315px; transform: translate(-50%, -50%); border-radius: 50%; }
 b { width: 500px; height: 500px; background: conic-gradient(from 200deg, transparent 8%, #2b9dff 62%, #6cbcff 78%, transparent 79%); mask: radial-gradient(closest-side, transparent 97.4%, #000 97.8%); }
-h1 { position: absolute; left: 58px; bottom: 138px; font-size: 172px; line-height: .86; font-weight: 800; letter-spacing: -.045em; }
-p { position: absolute; left: 66px; bottom: 54px; font-size: 38px; line-height: 1.2; }
+h1 { position: absolute; left: 72px; bottom: 262px; font-size: 104px; line-height: .98; font-weight: 800; letter-spacing: -.045em; }
+p { position: absolute; left: 76px; bottom: 190px; font-size: 34px; line-height: 1.2; }
 </style>${band(700, "#0a111d")}${band(462, "radial-gradient(circle at 62% 30%, #15294a, #0c1524 62%)")}<b></b>
 <h1>Tanmaya<br>Raghuwanshi</h1><p>Web apps and machine learning</p>`);
   // Headless Chrome paints less than the window it is given, so ask for more and crop.
