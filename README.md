@@ -22,7 +22,6 @@ npm run lint
 |---|---|---|
 | Text, projects, jobs, skills, links | `src/data.js` | `npm run build` |
 | Résumés (PDF) | `scripts/resumes.mjs` | `npm run resumes` |
-| My photo | `src/assets/me.webp` (square, 840 px) | `npm run preview-image`, `npm run build` |
 | Photos of the smaller projects | `src/assets/projects/` (named by `photo` in `src/data.js`) | `npm run build` |
 | Page look | `src/index.css` | `npm run build` |
 | Title, description, structured data | `index.html` | `npm run build` |

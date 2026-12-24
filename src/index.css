@@ -54,20 +54,17 @@ button { cursor: pointer; }
 
 section { position: relative; padding: clamp(80px, 10vw, 170px) var(--side); overflow: clip; }
 
-/* Opening: the portrait, with my name laid across it from edge to edge. */
-#hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: calc(var(--top) + 1.5svh) var(--side) clamp(24px, 4svh, 48px); }
-.porthole { --size: min(60svh, 46vw); position: relative; width: var(--size); aspect-ratio: 1; }
-.porthole img { position: relative; width: 100%; border-radius: 50%; }
-.porthole::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(transparent 58%, rgb(6 8 13 / .85) 92%); }
-.porthole i { position: absolute; inset: 0; border-radius: 50%; background: #080c14; scale: 3.1; }
-.porthole i:nth-child(2) { background: #0b111c; scale: 2.2; }
-.porthole i:nth-child(3) { background: #0f1828; scale: 1.42; }
-.ring { position: absolute; inset: -3.2%; border-radius: 50%; background: conic-gradient(from 200deg, transparent 8%, var(--neon) 62%, var(--bright) 78%, transparent 79%); mask: radial-gradient(closest-side, transparent 97.6%, #000 98%); }
-.porthole i:nth-child(3) { box-shadow: 0 0 90px rgb(43 157 255 / .22); }
+/* Opening: my name as large as the screen allows, with a neon ring behind it. */
+#hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: calc(var(--top) + 24px) var(--side) clamp(28px, 5svh, 56px); isolation: isolate; }
+.halo { --size: min(50vw, 84svh); position: absolute; z-index: -1; width: var(--size); aspect-ratio: 1; right: calc(var(--side) * .7); top: calc(var(--top) + 3svh); }
+.halo i { position: absolute; inset: 0; border-radius: 50%; background: #0a111d; scale: 1.5; }
+.halo i:nth-child(2) { background: radial-gradient(circle at 62% 30%, #15294a, #0c1524 62%); box-shadow: 0 0 110px rgb(43 157 255 / .2); scale: 1; }
+.halo .ring { inset: -4%; scale: 1; background: conic-gradient(from 200deg, transparent 8%, var(--neon) 62%, var(--bright) 78%, transparent 79%); mask: radial-gradient(closest-side, transparent 97.4%, #000 97.8%); }
 .mask { display: inline-block; clip-path: inset(-.12em -.12em -.26em); }
 .mask > span { display: inline-block; }
-#hero h1 { position: relative; font-size: min(8.3vw, 230px); white-space: nowrap; line-height: .95; margin-top: -.78em; }
-.intro { position: relative; width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; margin-top: auto; padding-top: 2svh; }
+#hero h1 { font-size: min(14.4vw, 33svh); line-height: .86; margin-left: -.03em; }
+#hero h1 .mask { display: table; }
+.intro { position: relative; width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; margin-top: clamp(28px, 6svh, 64px); }
 .intro > p:first-child { font-size: clamp(20px, 1.9vw, 32px); line-height: 1.25; letter-spacing: -.015em; font-weight: 520; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border-radius: 99px; background: var(--ink); color: var(--dark); font-weight: 700; text-decoration: none; transition: background .2s; }
@@ -187,10 +184,11 @@ section { position: relative; padding: clamp(80px, 10vw, 170px) var(--side); ove
   .top nav { position: fixed; inset: auto 0 0; justify-content: space-around; gap: 0; background: var(--panel); padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); }
   .top nav a { padding: 11px 8px; }
   #hero { padding-bottom: 76px; }
-  .porthole { --size: min(54svh, 90vw); }
-  #hero h1 { font-size: min(14.4vw, 11svh); white-space: normal; text-align: center; line-height: .88; margin-top: -.75em; }
-  .intro { justify-content: center; text-align: center; }
-  .actions { gap: 8px; flex-wrap: nowrap; width: 100%; justify-content: center; }
+  .halo { --size: min(104vw, 60svh); right: -16vw; top: 17svh; }
+  #hero h1 { font-size: min(14.4vw, 14svh); }
+  .intro { display: grid; }
+  .intro > p:first-child { font-size: 21px; }
+  .actions { gap: 8px; flex-wrap: nowrap; width: 100%; }
   .btn { padding: 0 min(17px, 3.6vw); font-size: min(16px, 4.2vw); min-height: 52px; white-space: nowrap; }
   .verdict, .below, #experience article, #experience ul, .tools > div, #education, #terminal { grid-template-columns: 1fr; }
   .speech { line-height: 1.34; }
@@ -213,13 +211,11 @@ section { position: relative; padding: clamp(80px, 10vw, 170px) var(--side); ove
 }
 /* Only transform and opacity move, so the graphics chip does the work. Scrolling drives most of it: no JavaScript, and nothing runs while the page is still. */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes settle { from { opacity: 0; transform: scale(1.06); } }
   @keyframes open { from { transform: scale(.3); } }
   @keyframes draw { from { opacity: 0; transform: rotate(-200deg); } }
   @keyframes up { from { transform: translateY(125%); } }
-  .porthole img { animation: settle .9s var(--out) both; }
-  .porthole i { animation: open 1.2s var(--out) backwards; }
-  .ring { animation: draw 1.5s .1s var(--out) backwards; }
+  .halo i { animation: open 1.2s var(--out) backwards; }
+  .halo .ring { animation: draw 1.5s .1s var(--out) backwards; }
   #hero .mask > span { animation: up .95s .15s var(--out) both; }
   #hero .mask + .mask > span { animation-delay: .23s; }
   .intro { animation: arrive .8s .4s var(--out) both; }
@@ -230,10 +226,10 @@ section { position: relative; padding: clamp(80px, 10vw, 170px) var(--side); ove
   .tools li:nth-child(n+6) { transition-delay: .14s; }
   @supports (animation-timeline: view()) {
     .top::after { animation: fill linear both; animation-timeline: scroll(root); transform: none; }
-    .porthole { view-timeline: --hero; }
-    .porthole i { animation: open 1.2s var(--out) backwards, widen linear both; animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
-    .porthole .ring { animation: draw 1.5s .1s var(--out) backwards, turn linear both; animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
-    @keyframes widen { to { transform: scale(1.7); } }
+    .halo { view-timeline: --hero; }
+    .halo i { animation: open 1.2s var(--out) backwards, widen linear both; animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
+    .halo .ring { animation: draw 1.5s .1s var(--out) backwards, turn linear both; animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
+    @keyframes widen { to { transform: scale(1.35); } }
     @keyframes turn { to { transform: rotate(220deg) scale(1.12); } }
     #moviesphere h2, #more h2, #experience > *, .tools > div, .below > * { animation: float linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
     @keyframes float { from { opacity: 0; transform: translateY(44px); } }

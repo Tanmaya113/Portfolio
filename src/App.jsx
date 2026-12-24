@@ -1,5 +1,4 @@
 import Demo from "./components/Demo.jsx";
-import Porthole from "./components/Porthole.jsx";
 import Projects from "./components/Projects.jsx";
 import Skills from "./components/Skills.jsx";
 import Terminal from "./components/Terminal.jsx";
@@ -29,7 +28,7 @@ export default function App() {
       </header>
       <main>
         <section id="hero">
-          <Porthole />
+          <div className="halo" aria-hidden="true"><i /><i /><i className="ring" /></div>
           <h1>{PERSON.name.split(" ").flatMap((word, i) => [i > 0 && " ", <span key={word} className="mask"><span>{word}</span></span>])}</h1>
           <div className="intro">
             <p>I build web apps and train the models behind them.</p>
