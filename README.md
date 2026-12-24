@@ -1,16 +1,32 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My portfolio: https://tanmaya-portfolio-website.netlify.app/
 
-Currently, two official plugins are available:
+The page opens with a statement about me in which every claim is marked. Pick one to see its verdict and the source, the same way [Evident](https://github.com/Tanmaya113/Evident) treats a speech.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
+Needs Node.js 22.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev       # work on it
+npm run build     # build to dist/, with the page written into the HTML
+npm run preview   # look at the build
+npm run lint
+```
 
-## Expanding the Oxlint configuration
+## Change it
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| To change | Edit | Then run |
+|---|---|---|
+| Text, projects, jobs, skills, links | `src/data.js` | `npm run build` |
+| Résumés (PDF) and link preview image | `scripts/resumes.mjs` | `npm run resumes` |
+| Look | `src/index.css` | `npm run build` |
+| Title, description, structured data | `index.html` | `npm run build` |
+
+`npm run resumes` prints the PDFs with Chrome or Edge. Set `CHROME` to the browser's path if it isn't found.
+
+If the site moves to another address, change it in `src/data.js`, `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+
+Built with React and Vite, hosted on Netlify.
