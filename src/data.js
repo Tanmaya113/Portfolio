@@ -121,7 +121,7 @@ export const EDUCATION = {
   degree: "B.Tech, Information Technology (Machine Learning)",
   dates: "2023 – 2027",
   facts: [
-    ["8.54", "CGPA out of 10"],
+    ["8.52", "CGPA out of 10"],
     ["9.14", "best semester GPA, Dean’s List"],
     ["Top 10%", "in a national coding contest with over 100,000 entrants"],
     ["130+", "data structures and algorithms problems solved on GeeksforGeeks"],

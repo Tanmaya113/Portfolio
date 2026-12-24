@@ -11,7 +11,7 @@ const PHONE = "+91 8827670270";
 
 const EDUCATION = {
   title: "Manipal University Jaipur", right: "2023 – 2027",
-  sub: "B.Tech, Information Technology (Machine Learning)", subRight: "CGPA: 8.54/10",
+  sub: "B.Tech, Information Technology (Machine Learning)", subRight: "CGPA: 8.52/10",
 };
 const ACHIEVEMENTS = [
   "Dean’s List, with a best semester GPA of 9.14",
