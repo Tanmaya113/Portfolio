@@ -33,4 +33,4 @@ If the site moves to another address, change it in `src/data.js`, `index.html`, 
 
 Built with React and Vite, hosted on Netlify.
 
-Photos of the smaller projects are from Unsplash (free licence), photo ids: freight `ErPZauBk3h8`, cricauction `xk1wWf6YPmY`, moviemind `5r-ffTZXmes`, auralysis `GiwH8SU1S7c`, netsnoop `PSpf_XgOM5w`.
+Photos of the smaller projects are from Unsplash (free licence), turned cool grey to suit the page, photo ids: freight `ErPZauBk3h8`, cricauction `xk1wWf6YPmY`, moviemind `5r-ffTZXmes`, auralysis `GiwH8SU1S7c`, netsnoop `PSpf_XgOM5w`.

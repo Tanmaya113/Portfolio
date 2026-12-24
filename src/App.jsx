@@ -30,7 +30,7 @@ export default function App() {
       <main>
         <section id="hero">
           <Porthole />
-          <h1>{PERSON.name}</h1>
+          <h1>{PERSON.name.split(" ").flatMap((word, i) => [i > 0 && " ", <span key={word} className="mask"><span>{word}</span></span>])}</h1>
           <div className="intro">
             <p>I build web apps and train the models behind them.</p>
             <p className="actions">
@@ -98,7 +98,10 @@ export default function App() {
 
         <section id="education">
           <div className="grade">
-            <p><b>{grade[0]}</b> {grade[1]}</p>
+            <p>
+              <b className="sr">{grade[0]}</b>
+              <b className="mask" aria-hidden="true">{[...grade[0]].map((digit, i) => <span key={i}>{digit}</span>)}</b> {grade[1]}
+            </p>
           </div>
           <div className="words">
             <h2>{EDUCATION.school}</h2>

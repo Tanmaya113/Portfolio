@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { DEMO, EVIDENT, LINKS } from "../data.js";
 
-/** Evident's example speech, set large. Choosing a marked claim shows its verdict and colours the whole section. */
+/** Evident's example speech, set large. Choosing a marked claim shows its verdict. */
 export default function Demo() {
   const [chosen, setChosen] = useState(0);
   const claim = DEMO.claims[chosen];
 
   return (
-    <section id="evident" data-tone={claim.tone}>
+    <section id="evident">
       <div className="lead">
         <h2>Evident checks what people say.</h2>
         <p>Pick a marked claim.</p>
@@ -15,7 +15,7 @@ export default function Demo() {
       <p className="speech">
         {DEMO.text.map((part) => (typeof part === "string" ? part : (
           // A real <button> cannot wrap across lines like the text around it.
-          <span key={part.claim} role="button" tabIndex={0} data-tone={DEMO.claims[part.claim].tone} aria-pressed={part.claim === chosen}
+          <span key={part.claim} role="button" tabIndex={0} aria-pressed={part.claim === chosen}
             onClick={() => setChosen(part.claim)}
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setChosen(part.claim); } }}>
             {part.text}

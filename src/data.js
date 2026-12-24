@@ -35,9 +35,9 @@ export const DEMO = {
     ".",
   ],
   claims: [
-    { verdict: "False", tone: "false", why: "Brain scans show activity in all regions, even during sleep.", source: "Ten percent of the brain myth" },
-    { verdict: "Partly true", tone: "partly", why: "It is very hard or impossible to see with the naked eye, even from low orbit. A strong camera lens can show it.", source: "Great Wall of China" },
-    { verdict: "True", tone: "true", why: "Its summit is about 8,849 metres above sea level, higher than any other.", source: "Mount Everest" },
+    { verdict: "False", why: "Brain scans show activity in all regions, even during sleep.", source: "Ten percent of the brain myth" },
+    { verdict: "Partly true", why: "It is very hard or impossible to see with the naked eye, even from low orbit. A strong camera lens can show it.", source: "Great Wall of China" },
+    { verdict: "True", why: "Its summit is about 8,849 metres above sea level, higher than any other.", source: "Mount Everest" },
   ],
 };
 
