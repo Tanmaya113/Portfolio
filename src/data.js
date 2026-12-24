@@ -20,7 +20,7 @@ export const RESUMES = {
 
 export const LINKS = {
   evident: `${GH}/Evident`,
-  moviesphere: "https://moviesphere-kv6m.onrender.com/",
+  moviesphere: "https://moviesphere-5o8k.onrender.com",
   moviesphereCode: `${GH}/MovieSphere`,
 };
 
