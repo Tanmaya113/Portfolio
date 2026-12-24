@@ -23,7 +23,7 @@ export const LINKS = {
   moviesphereCode: `${GH}/MovieSphere`,
 };
 
-// The example speech from Evident's own home page. The page and the photographed monitor both show it.
+// The example speech from Evident's own home page.
 export const DEMO = {
   text: [
     "They told us ",
@@ -95,7 +95,6 @@ export const MORE = [
 export const EXPERIENCE = [
   {
     org: "CaveBeats Technologies",
-    note: ["AI & full stack intern", "Dec 2025 – Jan 2026", "5+ client apps", "Recommendation models"],
     role: "AI & Full Stack Development Intern",
     dates: "Dec 2025 – Jan 2026",
     points: [
@@ -106,7 +105,6 @@ export const EXPERIENCE = [
   },
   {
     org: "Devsamagri",
-    note: ["Full stack, founding team", "Jun – Aug 2025", "Shopify to custom store", "200+ products"],
     role: "Full Stack Developer, Founding Team",
     dates: "Jun 2025 – Aug 2025",
     points: [

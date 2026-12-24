@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { MORE } from "../data.js";
 
-const photos = import.meta.glob("../assets/photos/*.webp", { eager: true, import: "default" });
+// A photo named after the project (src/assets/projects/freight.webp and so on) shows on its card.
+const photos = import.meta.glob("../assets/projects/*.webp", { eager: true, import: "default" });
 
 /** The smaller projects, side by side. Swipe, scroll, or use the arrows. */
 export default function Shelf() {
@@ -29,7 +30,9 @@ export default function Shelf() {
       <ul className="cards" ref={row} onScroll={look}>
         {MORE.map((p) => (
           <li key={p.name}>
-            <img src={photos[`../assets/photos/${p.photo}.webp`]} alt="" width="640" height="420" loading="lazy" decoding="async" />
+            {photos[`../assets/projects/${p.photo}.webp`] && (
+              <img src={photos[`../assets/projects/${p.photo}.webp`]} alt="" width="800" height="525" loading="lazy" decoding="async" />
+            )}
             <h3><a href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a></h3>
             <p>{p.text}</p>
             <p className="stack">{p.stack.join(", ")}</p>

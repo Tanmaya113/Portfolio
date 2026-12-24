@@ -5,10 +5,7 @@ import Skills from "./components/Skills.jsx";
 import Terminal from "./components/Terminal.jsx";
 import Typed from "./components/Typed.jsx";
 import { EDUCATION, EVIDENT, EXPERIENCE, LINKS, MOVIESPHERE, PERSON, RESUMES } from "./data.js";
-import room from "./assets/photos/room-night.webp";
-import tv from "./assets/photos/moviesphere.webp";
-import trophies from "./assets/photos/shelf.webp";
-import sunrise from "./assets/photos/window-dawn.webp";
+import picks from "./assets/moviesphere-picks.webp";
 
 const LINES = ["I build web apps.", "I train models.", "I check facts with Evident.", "I pick films with MovieSphere.", "I build web apps and machine learning."];
 
@@ -34,7 +31,7 @@ export default function App() {
       </header>
       <main>
         <section id="hero" className="centre">
-          <Porthole src={room} hour={2} eager alt="My desk at night, drawn in 3D: a lamp, a monitor running Evident, a laptop, and a window over the city." />
+          <Porthole />
           <h1>{PERSON.name}</h1>
           <Typed lines={LINES} />
           <p className="actions">
@@ -44,7 +41,8 @@ export default function App() {
         </section>
 
         <section id="evident" className="split">
-          <Demo>
+          <Demo />
+          <div className="words">
             <h2>Evident</h2>
             <p>
               Finds the factual claims in debates, podcasts, videos and text, then checks each one against
@@ -52,12 +50,12 @@ export default function App() {
             </p>
             <p className="stack">{EVIDENT.stack.join(", ")}</p>
             <p className="links"><Out href={LINKS.evident}>Evident code on GitHub</Out></p>
-          </Demo>
+          </div>
         </section>
 
         <section id="moviesphere" className="split flip">
           <div className="photo">
-            <img src={tv} width="1200" height="880" loading="lazy" decoding="async" alt="A TV showing MovieSphere’s “Picked for you” row, with the reason under each film." />
+            <img src={picks} loading="lazy" decoding="async" alt="MovieSphere’s “Picked for you” row, with the reason under each film." />
           </div>
           <div className="words">
             <h2>MovieSphere</h2>
@@ -103,27 +101,23 @@ export default function App() {
         <section id="skills" className="centre"><Skills /></section>
 
         <section id="education" className="split">
-          <div className="photo">
-            <img src={trophies} width="1000" height="740" loading="lazy" decoding="async" alt="A shelf with a graduation cap, a trophy, and a toy for each of my smaller projects." />
-          </div>
           <div className="words">
             <h2>Education</h2>
             <div>
               <h3>{EDUCATION.school}</h3>
               <p className="stack">{EDUCATION.degree}<br />{EDUCATION.dates}</p>
             </div>
-            <dl className="facts">
-              {EDUCATION.facts.map(([n, label]) => <div key={n}><dt>{n}</dt><dd>{label}</dd></div>)}
-            </dl>
             <p>{EDUCATION.courses}</p>
           </div>
+          <dl className="facts">
+            {EDUCATION.facts.map(([n, label]) => <div key={n}><dt>{n}</dt><dd>{label}</dd></div>)}
+          </dl>
         </section>
 
         <section id="terminal" className="centre"><Terminal /></section>
 
         <section id="contact" className="centre">
-          <Porthole src={sunrise} hour={6} alt="The same window at sunrise." />
-          <h2>It’s morning. Let’s build something.</h2>
+          <h2>Let’s build something.</h2>
           <p>I’m open to internships, collaborations and interesting problems in web and machine learning.</p>
           <a className="mail" href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
           <p className="links">

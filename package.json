@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "resumes": "node scripts/resumes.mjs",
-    "photos": "node scripts/photos.mjs"
+    "preview-image": "node scripts/preview-image.mjs"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
@@ -22,7 +22,6 @@
     "@vitejs/plugin-react": "^6.0.4",
     "oxlint": "^1.75.0",
     "simple-icons": "^16.41.0",
-    "three": "^0.188.0",
     "vite": "^8.2.0"
   }
 }

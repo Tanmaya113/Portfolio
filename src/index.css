@@ -1,6 +1,6 @@
 @import "@fontsource-variable/schibsted-grotesk";
 
-/* Night in the room: petrol walls, tungsten light, coral and mustard objects. */
+/* Late night: petrol dark, lamplight, coral and paper notes. */
 :root {
   color-scheme: dark;
   --void: #081a1d;
@@ -59,9 +59,6 @@ section { min-height: 100svh; padding: calc(var(--top) + 20px) var(--side) 48px;
 .flip .photo { order: 1; }
 .flip { grid-template-columns: 1fr 1.15fr; }
 .photo img { width: 100%; border-radius: 18px; }
-.stack-of { display: grid; }
-.stack-of img { grid-area: 1 / 1; opacity: 0; transition: opacity .35s; }
-.stack-of img[data-on] { opacity: 1; }
 .words { display: grid; gap: 18px; max-width: 560px; }
 .links { display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 650; }
 .centre .links { justify-content: center; }
@@ -71,10 +68,7 @@ section { min-height: 100svh; padding: calc(var(--top) + 20px) var(--side) 48px;
 .porthole { --size: min(38svh, 64vw, 380px); position: relative; width: var(--size); aspect-ratio: 1; margin-block: 3svh 4svh; z-index: -1; }
 .porthole img { position: relative; width: 100%; border-radius: 50%; }
 .porthole svg { position: absolute; width: 266.67%; max-width: none; left: -83.33%; top: -83.33%; fill: none; stroke: var(--lamp); stroke-width: 1.4; }
-.porthole .now { fill: var(--lamp); stroke: none; }
-.porthole text { fill: var(--lamp); stroke: none; font-size: 19px; font-weight: 700; text-anchor: middle; }
 .ripple { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--lamp); opacity: 0; animation: ripple 9s linear 5; }
-#contact .ripple { display: none; }
 .ripple + .ripple { animation-delay: 4.5s; }
 @keyframes ripple { from { transform: scale(1); opacity: .6; } to { transform: scale(2.7); opacity: 0; } }
 
@@ -87,13 +81,14 @@ section { min-height: 100svh; padding: calc(var(--top) + 20px) var(--side) 48px;
 .btn.solid { background: var(--lamp); border-color: var(--lamp); color: var(--dark); }
 .btn.solid:hover { background: #ffd5a3; }
 
-.demo { display: grid; gap: 10px; }
-.demo > p:first-child { font-weight: 700; }
-.demo ul { display: grid; gap: 8px; }
-.demo button { width: 100%; text-align: left; line-height: 1.35; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
-.demo button:hover { border-color: var(--lamp); }
-.demo button[aria-pressed="true"] { background: var(--raise); border-color: var(--lamp); }
-.verdict { background: var(--tone); color: #1b1b1f; border-radius: 10px; padding: 12px 16px; line-height: 1.45; min-height: 5.6em; }
+.demo { background: var(--ink); color: #1b1b1f; border-radius: 18px; overflow: hidden; }
+.demo .hint { padding: 22px clamp(20px, 2.6vw, 38px) 0; font-size: 16px; color: #55504a; }
+.speech { padding: 14px clamp(20px, 2.6vw, 38px) 30px; font-size: clamp(22px, 2.1vw, 31px); line-height: 1.6; font-weight: 600; letter-spacing: -.015em; }
+.speech span { cursor: pointer; padding: .06em .12em; margin: 0 -.04em; border: 0; border-radius: 4px; background: var(--tone); color: inherit; font-weight: inherit; letter-spacing: inherit; text-align: left; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.speech span:hover, .speech span[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2em; }
+.demo :focus-visible { outline-color: #8c2a17; }
+.verdict { background: var(--tone); padding: 22px clamp(20px, 2.6vw, 38px) 26px; min-height: 9.4em; transition: background .25s; }
+.verdict strong { font-size: clamp(30px, 2.8vw, 42px); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
 .verdict a { color: inherit; white-space: nowrap; }
 
 .bars { display: grid; gap: 10px; }
@@ -113,7 +108,8 @@ section { min-height: 100svh; padding: calc(var(--top) + 20px) var(--side) 48px;
 .cards { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--side) * -1); padding: 4px var(--side) 20px; scroll-padding-inline: var(--side); scrollbar-color: var(--line) transparent; }
 .cards li { position: relative; flex: 0 0 min(380px, 82vw); scroll-snap-align: start; background: var(--panel); border-radius: 18px; overflow: hidden; display: grid; align-content: start; gap: 10px; padding-bottom: 24px; }
 .cards li > :not(img) { margin-inline: 24px; }
-.cards img { width: 100%; margin-bottom: 10px; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.cards li > h3:first-child { margin-top: 26px; }
+.cards img { width: 100%; aspect-ratio: 640 / 420; object-fit: cover; margin-bottom: 10px; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .cards li:hover img { transform: scale(1.05); }
 .cards a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
 .cards a:focus-visible { outline: 0; }
@@ -140,7 +136,7 @@ section { min-height: 100svh; padding: calc(var(--top) + 20px) var(--side) 48px;
 .badges [data-lit] span { background: var(--lamp); border-color: var(--lamp); color: var(--dark); transform: scale(1.08); }
 
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; }
-.facts dt { font-size: 42px; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; color: var(--lamp); }
+.facts dt { font-size: clamp(42px, 4.6vw, 68px); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; color: var(--lamp); }
 .facts dd { font-size: 16px; line-height: 1.4; }
 
 .term { width: min(100%, 760px); margin-top: 10px; text-align: left; background: #051214; border: 1px solid var(--line); border-radius: 14px; font: 16px/1.6 var(--mono); overflow: hidden; }
@@ -191,7 +187,7 @@ section { min-height: 100svh; padding: calc(var(--top) + 20px) var(--side) 48px;
 /* Photographs rise into place as they scroll in. The browser runs this without any JavaScript. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .photo, .notes, .cards, .badges { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .photo, .demo, .notes, .cards, .badges { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
     @keyframes rise { from { transform: translateY(70px); opacity: .25; } to { transform: none; opacity: 1; } }
   }
 }
