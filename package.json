@@ -8,12 +8,14 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
-    "resumes": "node scripts/resumes.mjs"
+    "resumes": "node scripts/resumes.mjs",
+    "poster": "node scripts/poster.mjs"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.17",

@@ -1,7 +1,7 @@
-// Prints both résumés to public/*.pdf and the link preview image to public/og.png.
+// Prints both résumés to public/*.pdf.
 // Needs Chrome or Edge. Set CHROME to its path if it isn't found.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -150,15 +150,6 @@ ${section("Achievements", `<ul>${ACHIEVEMENTS.map((a) => `<li>${esc(a)}</li>`).j
 </html>`;
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const font = readFileSync(join(root, "node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2")).toString("base64");
-const preview = `<!doctype html><meta charset="utf-8"><style>
-@font-face { font-family: SG; src: url(data:font/woff2;base64,${font}); font-weight: 400 900; }
-* { margin: 0; } body { width: 1200px; height: 630px; box-sizing: border-box; padding: 64px 72px; background: #2340d9; color: #fff; font-family: SG; }
-/* Headless Chrome cuts off the last ~95px of the window, so the words stay above that. */
-h1 { font-size: 40px; font-weight: 650; margin-bottom: 62px; } p { font-size: 92px; line-height: 1.2; font-weight: 750; letter-spacing: -.03em; }
-mark { background: linear-gradient(#aeeec5, #aeeec5) 0 62% / 100% 74% no-repeat; color: #131a33; padding: 0 .1em; white-space: nowrap; }
-</style><h1>${PERSON.name}</h1><p>I build software that <mark>checks facts</mark> and <mark>picks films</mark>.</p>`;
-
 const browser = [
   process.env.CHROME,
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -179,8 +170,6 @@ try {
     print(`resume${i}`, resume(d), ["--no-pdf-header-footer", `--print-to-pdf=${join(root, "public", d.file)}`]);
     console.log(`public${d.file}`);
   });
-  print("og", preview, ["--window-size=1200,630", "--hide-scrollbars", `--screenshot=${join(root, "public/og.png")}`]);
-  console.log("public/og.png");
 } finally {
   rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }

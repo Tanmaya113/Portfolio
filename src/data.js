@@ -23,71 +23,26 @@ export const LINKS = {
   moviesphereCode: `${GH}/MovieSphere`,
 };
 
-// The opening statement. Strings are plain text, objects are claims to check.
-export const STATEMENT = [
-  "I build software that ",
-  { id: "facts", text: "checks facts" },
-  " and ",
-  { id: "films", text: "picks films" },
-  ". I’ve ",
-  { id: "work", text: "worked with two companies" },
-  " while ",
-  { id: "study", text: "studying IT" },
-  ". It ",
-  { id: "first", text: "always works first time" },
-  ".",
-];
-
-export const CLAIMS = {
-  facts: {
-    verdict: "True",
-    tone: "true",
-    why: "Evident finds the factual claims in a debate, podcast or text and checks each one against Wikipedia. The code is public, with more than 190 automated tests.",
-    source: { label: "Read the Evident code", href: LINKS.evident },
-  },
-  films: {
-    verdict: "True",
-    tone: "true",
-    why: "MovieSphere is live. It learns from the films you rate, then says which one led to each pick.",
-    source: { label: "Open MovieSphere", href: LINKS.moviesphere },
-    note: "Free hosting, so the first load can take a minute.",
-  },
-  work: {
-    verdict: "True",
-    tone: "true",
-    why: "CaveBeats Technologies from December 2025 to January 2026, and Devsamagri from June to August 2025.",
-    source: { label: "See what I did there", href: "#experience" },
-  },
-  study: {
-    verdict: "True",
-    tone: "true",
-    why: "B.Tech in Information Technology at Manipal University Jaipur, specializing in machine learning. My CGPA is 8.54 out of 10 and I graduate in 2027.",
-    source: { label: "See my education", href: "#education" },
-  },
-  first: {
-    verdict: "False",
-    tone: "false",
-    why: "I break it until it does. That is what the tests are for.",
-    source: { label: "See the test runs", href: `${LINKS.moviesphereCode}/actions` },
-  },
+// The example speech from Evident's own home page. The page and the 3D monitor both show it.
+export const DEMO = {
+  text: [
+    "They told us ",
+    { claim: 0, text: "we only use ten percent of our brain" },
+    ". And ",
+    { claim: 1, text: "the Great Wall of China is visible from space" },
+    ". We have climbed ",
+    { claim: 2, text: "Mount Everest, the highest mountain above sea level" },
+    ".",
+  ],
+  claims: [
+    { verdict: "False", tone: "false", why: "Brain scans show activity in all regions, even during sleep.", source: "Ten percent of the brain myth" },
+    { verdict: "Partly true", tone: "partly", why: "It is very hard or impossible to see with the naked eye, even from low orbit. A strong camera lens can show it.", source: "Great Wall of China" },
+    { verdict: "True", tone: "true", why: "Its summit is about 8,849 metres above sea level, higher than any other.", source: "Mount Everest" },
+  ],
 };
 
 export const EVIDENT = {
   stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Docker", "Turborepo", "GitHub Actions"],
-  steps: [
-    ["Listen", "Live microphone, an audio or video upload, or pasted text."],
-    ["Find claims", "Opinions, greetings and predictions are skipped. Pronouns become names."],
-    ["Get evidence", "The best-matching Wikipedia passages are fetched for each claim."],
-    ["Decide", "The model can only cite those passages, so it can’t invent a source."],
-  ],
-  verdicts: [
-    ["True", "true"],
-    ["Mostly true", "mostly"],
-    ["Partly true", "partly"],
-    ["Misleading", "misleading"],
-    ["False", "false"],
-    ["Not enough evidence", "open"],
-  ],
 };
 
 export const MOVIESPHERE = {
@@ -135,6 +90,7 @@ export const MORE = [
 export const EXPERIENCE = [
   {
     org: "CaveBeats Technologies",
+    note: ["AI & full stack intern", "Dec 2025 – Jan 2026", "5+ client apps", "Recommendation models"],
     role: "AI & Full Stack Development Intern",
     dates: "Dec 2025 – Jan 2026",
     points: [
@@ -145,6 +101,7 @@ export const EXPERIENCE = [
   },
   {
     org: "Devsamagri",
+    note: ["Full stack, founding team", "Jun – Aug 2025", "Shopify to custom store", "200+ products"],
     role: "Full Stack Developer, Founding Team",
     dates: "Jun 2025 – Aug 2025",
     points: [
@@ -174,4 +131,10 @@ export const SKILLS = [
   ["Machine learning", "PyTorch, TensorFlow, scikit-learn, LightGBM, XGBoost, recommenders, LLMs, retrieval (RAG)"],
   ["Data", "PostgreSQL, MongoDB, MySQL, Prisma"],
   ["Tools", "Docker, Git, GitHub Actions, Linux, Postman, Figma, Photoshop, MATLAB"],
+];
+
+// Book spines on the 3D shelf, top row first.
+export const SHELF = [
+  ["Python", "TypeScript", "JavaScript", "Java", "C / C++", "PyTorch", "TensorFlow", "scikit-learn", "XGBoost", "RAG"],
+  ["React", "Next.js", "Node.js", "NestJS", "Express", "PostgreSQL", "MongoDB", "Prisma", "Docker", "GitHub Actions"],
 ];

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { LINKS, PERSON, SKILLS } from "../data.js";
+import { tell } from "../room/bus.js";
 
-const SECTIONS = { work: "work", projects: "work", experience: "experience", education: "education", skills: "skills", contact: "contact" };
+const SECTIONS = { work: "evident", projects: "more", experience: "experience", education: "education", skills: "skills", contact: "contact" };
 const HELP = [
   "whoami       who I am",
   "projects     what I've built",
@@ -25,7 +26,7 @@ function run(raw) {
   if (cmd === "ls") return ["projects/  experience  education  skills  contact"];
   if (cmd === "socials") return [PERSON.github, PERSON.linkedin, PERSON.instagram, PERSON.email];
   if (cmd === "skills") return SKILLS.map(([group, list]) => `${group}: ${list}`);
-  if (cmd === "projects") return [`Evident      ${LINKS.evident}`, `MovieSphere  ${LINKS.moviesphere}`, "Type 'work' to go to them."];
+  if (cmd === "projects") return [`Evident      ${LINKS.evident}`, `MovieSphere  ${LINKS.moviesphere}`, "Type 'work' to see them."];
   if (cmd === "sudo hire tanmaya") {
     go("contact");
     return ["[sudo] password for recruiter: ********", "Permission granted."];
@@ -45,6 +46,7 @@ export default function Terminal() {
 
   useEffect(() => {
     screen.current.scrollTop = screen.current.scrollHeight;
+    tell("term", log.flatMap((entry) => [`$ ${entry.cmd}`, ...entry.out]));
   }, [log]);
 
   function submit(e) {
@@ -66,8 +68,9 @@ export default function Terminal() {
   }
 
   return (
-    <section className="wrap split" aria-labelledby="term-title">
+    <>
       <h2 id="term-title">Rather type?</h2>
+      <p>This is wired to the laptop on the desk.</p>
       <div className="term">
         <div className="screen" ref={screen} role="log" aria-label="Terminal output" tabIndex={0}>
           {log.map((entry, i) => (
@@ -86,6 +89,6 @@ export default function Terminal() {
           <button type="submit">Run</button>
         </form>
       </div>
-    </section>
+    </>
   );
 }
