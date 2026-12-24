@@ -1,6 +1,4 @@
-import { siDocker, siMongodb, siNextdotjs, siNodedotjs, siPostgresql, siPython, siPytorch, siReact, siTypescript } from "simple-icons";
-
-const TOOLS = [siPython, siReact, siPytorch, siNextdotjs, siTypescript, siNodedotjs, siPostgresql, siDocker, siMongodb];
+import { TOOLS } from "../tools.js";
 
 /** The neon ring with my main tools around it. Scrolling turns the ring; the logos stay upright. The Skills section lists them as text. */
 export default function Orbit() {
